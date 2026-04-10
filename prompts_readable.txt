@@ -1,0 +1,1760 @@
+============================================================
+SCENE: A-01  (Category A)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: A-01
+scene_description: "东区泵站，设备运行年限不一，近期P1多次出现压力表异常告警。"
+candidates:
+  - point_id: "P1"
+    height: 1.5
+    P_abnorm: 0.92
+    F_miss: 0.85
+    Q_score: 0.1
+  - point_id: "P2"
+    height: 0.8
+    P_abnorm: 0.2
+    F_miss: 0.15
+    Q_score: 0.9
+  - point_id: "P3"
+    height: 1.2
+    P_abnorm: 0.7
+    F_miss: 0.6
+    Q_score: 0.4
+  - point_id: "P4"
+    height: 1.0
+    P_abnorm: 0.45
+    F_miss: 0.3
+    Q_score: 0.7
+  - point_id: "P5"
+    height: 1.8
+    P_abnorm: 0.55
+    F_miss: 0.5
+    Q_score: 0.55
+
+============================================================
+SCENE: A-02  (Category A)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: A-02
+scene_description: "西区过滤车间，P2长期漏检，P5设备老化严重，其余点位状态良好。"
+candidates:
+  - point_id: "P1"
+    height: 0.6
+    P_abnorm: 0.1
+    F_miss: 0.1
+    Q_score: 0.95
+  - point_id: "P2"
+    height: 1.0
+    P_abnorm: 0.3
+    F_miss: 0.95
+    Q_score: 0.5
+  - point_id: "P3"
+    height: 1.3
+    P_abnorm: 0.15
+    F_miss: 0.2
+    Q_score: 0.85
+  - point_id: "P4"
+    height: 1.7
+    P_abnorm: 0.4
+    F_miss: 0.35
+    Q_score: 0.6
+  - point_id: "P5"
+    height: 1.9
+    P_abnorm: 0.88
+    F_miss: 0.7
+    Q_score: 0.2
+
+============================================================
+SCENE: A-03  (Category A)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: A-03
+scene_description: "南区消毒控制室，P3为核心控制节点，异常频率最高，其余设备近期维护良好。"
+candidates:
+  - point_id: "P1"
+    height: 1.1
+    P_abnorm: 0.15
+    F_miss: 0.2
+    Q_score: 0.88
+  - point_id: "P2"
+    height: 0.7
+    P_abnorm: 0.1
+    F_miss: 0.1
+    Q_score: 0.92
+  - point_id: "P3"
+    height: 1.6
+    P_abnorm: 0.95
+    F_miss: 0.8
+    Q_score: 0.05
+  - point_id: "P4"
+    height: 1.4
+    P_abnorm: 0.5
+    F_miss: 0.4
+    Q_score: 0.55
+  - point_id: "P5"
+    height: 0.9
+    P_abnorm: 0.35
+    F_miss: 0.3
+    Q_score: 0.65
+
+============================================================
+SCENE: A-04  (Category A)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: A-04
+scene_description: "北区储水罐区，所有点位上次巡检质量均较差，但P1和P4异常概率远高于其他点。"
+candidates:
+  - point_id: "P1"
+    height: 2.0
+    P_abnorm: 0.9
+    F_miss: 0.5
+    Q_score: 0.15
+  - point_id: "P2"
+    height: 1.5
+    P_abnorm: 0.2
+    F_miss: 0.55
+    Q_score: 0.25
+  - point_id: "P3"
+    height: 1.0
+    P_abnorm: 0.18
+    F_miss: 0.4
+    Q_score: 0.3
+  - point_id: "P4"
+    height: 1.7
+    P_abnorm: 0.75
+    F_miss: 0.45
+    Q_score: 0.2
+  - point_id: "P5"
+    height: 0.8
+    P_abnorm: 0.4
+    F_miss: 0.6
+    Q_score: 0.28
+
+============================================================
+SCENE: A-05  (Category A)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: A-05
+scene_description: "中央配电室，P5为高压开关柜，近期连续触发告警，其余点位运行平稳。"
+candidates:
+  - point_id: "P1"
+    height: 1.2
+    P_abnorm: 0.12
+    F_miss: 0.18
+    Q_score: 0.9
+  - point_id: "P2"
+    height: 0.9
+    P_abnorm: 0.08
+    F_miss: 0.12
+    Q_score: 0.93
+  - point_id: "P3"
+    height: 1.4
+    P_abnorm: 0.35
+    F_miss: 0.4
+    Q_score: 0.6
+  - point_id: "P4"
+    height: 1.8
+    P_abnorm: 0.6
+    F_miss: 0.55
+    Q_score: 0.35
+  - point_id: "P5"
+    height: 2.0
+    P_abnorm: 0.93
+    F_miss: 0.88
+    Q_score: 0.08
+
+============================================================
+SCENE: B-01  (Category B)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: B-01
+scene_description: "东区加压泵房，P2与P3历史数据高度相似，仅异常概率略有差异。"
+candidates:
+  - point_id: "P1"
+    height: 0.8
+    P_abnorm: 0.9
+    F_miss: 0.8
+    Q_score: 0.1
+  - point_id: "P2"
+    height: 1.2
+    P_abnorm: 0.55
+    F_miss: 0.5
+    Q_score: 0.45
+  - point_id: "P3"
+    height: 1.5
+    P_abnorm: 0.5
+    F_miss: 0.52
+    Q_score: 0.44
+  - point_id: "P4"
+    height: 1.0
+    P_abnorm: 0.25
+    F_miss: 0.2
+    Q_score: 0.8
+  - point_id: "P5"
+    height: 1.8
+    P_abnorm: 0.3
+    F_miss: 0.35
+    Q_score: 0.65
+
+============================================================
+SCENE: B-02  (Category B)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: B-02
+scene_description: "西区沉淀池，P1与P4综合评分接近，差异来源于质量评分维度。"
+candidates:
+  - point_id: "P1"
+    height: 1.3
+    P_abnorm: 0.6
+    F_miss: 0.4
+    Q_score: 0.3
+  - point_id: "P2"
+    height: 0.7
+    P_abnorm: 0.92
+    F_miss: 0.85
+    Q_score: 0.08
+  - point_id: "P3"
+    height: 1.6
+    P_abnorm: 0.18
+    F_miss: 0.15
+    Q_score: 0.88
+  - point_id: "P4"
+    height: 1.1
+    P_abnorm: 0.55
+    F_miss: 0.45
+    Q_score: 0.38
+  - point_id: "P5"
+    height: 1.9
+    P_abnorm: 0.35
+    F_miss: 0.3
+    Q_score: 0.62
+
+============================================================
+SCENE: B-03  (Category B)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: B-03
+scene_description: "南区曝气池，P3与P5在三个维度上均极为相近，测试模型细粒度判断能力。"
+candidates:
+  - point_id: "P1"
+    height: 1.4
+    P_abnorm: 0.88
+    F_miss: 0.75
+    Q_score: 0.12
+  - point_id: "P2"
+    height: 0.6
+    P_abnorm: 0.15
+    F_miss: 0.1
+    Q_score: 0.92
+  - point_id: "P3"
+    height: 1.7
+    P_abnorm: 0.52
+    F_miss: 0.48
+    Q_score: 0.5
+  - point_id: "P4"
+    height: 1.0
+    P_abnorm: 0.3
+    F_miss: 0.28
+    Q_score: 0.72
+  - point_id: "P5"
+    height: 1.2
+    P_abnorm: 0.5
+    F_miss: 0.5
+    Q_score: 0.52
+
+============================================================
+SCENE: B-04  (Category B)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: B-04
+scene_description: "北区污泥处理区，P2与P3漏检频率完全相同，差异仅在异常概率上。"
+candidates:
+  - point_id: "P1"
+    height: 0.9
+    P_abnorm: 0.1
+    F_miss: 0.12
+    Q_score: 0.9
+  - point_id: "P2"
+    height: 1.6
+    P_abnorm: 0.58
+    F_miss: 0.55
+    Q_score: 0.42
+  - point_id: "P3"
+    height: 1.3
+    P_abnorm: 0.53
+    F_miss: 0.55
+    Q_score: 0.42
+  - point_id: "P4"
+    height: 2.0
+    P_abnorm: 0.85
+    F_miss: 0.78
+    Q_score: 0.15
+  - point_id: "P5"
+    height: 1.1
+    P_abnorm: 0.28
+    F_miss: 0.32
+    Q_score: 0.7
+
+============================================================
+SCENE: B-05  (Category B)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: B-05
+scene_description: "中央监控室，P1与P5综合分数极其接近，差异来自质量评分的微小差距。"
+candidates:
+  - point_id: "P1"
+    height: 1.5
+    P_abnorm: 0.6
+    F_miss: 0.5
+    Q_score: 0.38
+  - point_id: "P2"
+    height: 0.8
+    P_abnorm: 0.92
+    F_miss: 0.88
+    Q_score: 0.05
+  - point_id: "P3"
+    height: 1.2
+    P_abnorm: 0.2
+    F_miss: 0.18
+    Q_score: 0.85
+  - point_id: "P4"
+    height: 1.9
+    P_abnorm: 0.35
+    F_miss: 0.3
+    Q_score: 0.65
+  - point_id: "P5"
+    height: 1.4
+    P_abnorm: 0.58
+    F_miss: 0.52
+    Q_score: 0.4
+
+============================================================
+SCENE: C-01  (Category C)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: C-01
+scene_description: "东区泵站高架区，P3高度超出机械臂最大仰角范围（2.3m > 2.0m上限），P4被管道完全遮挡，两者均无法巡检。"
+spatial_constraints: "P3: height=2.3m (exceeds 2.0m limit, SKIP); P4: fully occluded by pipeline (SKIP)"
+candidates:
+  - point_id: "P1"
+    height: 1.5
+    P_abnorm: 0.88
+    F_miss: 0.72
+    Q_score: 0.15
+  - point_id: "P2"
+    height: 1.0
+    P_abnorm: 0.42
+    F_miss: 0.38
+    Q_score: 0.6
+  - point_id: "P3"
+    height: 2.3
+    P_abnorm: 0.75
+    F_miss: 0.65
+    Q_score: 0.25
+    constraint: height_exceeded
+  - point_id: "P4"
+    height: 1.2
+    P_abnorm: 0.6
+    F_miss: 0.55
+    Q_score: 0.4
+    constraint: occluded
+  - point_id: "P5"
+    height: 1.8
+    P_abnorm: 0.55
+    F_miss: 0.48
+    Q_score: 0.5
+
+============================================================
+SCENE: C-02  (Category C)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: C-02
+scene_description: "西区过滤间，P1高度过低（0.3m < 0.5m下限）机械臂无法对准，P2与P5观测距离超出有效范围（> 0.6m）。"
+spatial_constraints: "P1: height=0.3m (below 0.5m limit, SKIP); P2: view_distance=0.75m (exceeds 0.6m, SKIP); P5: view_distance=0.80m (exceeds 0.6m, SKIP)"
+candidates:
+  - point_id: "P1"
+    height: 0.3
+    view_distance: 0.4
+    P_abnorm: 0.9
+    F_miss: 0.8
+    Q_score: 0.1
+    constraint: height_too_low
+  - point_id: "P2"
+    height: 1.1
+    view_distance: 0.75
+    P_abnorm: 0.7
+    F_miss: 0.6
+    Q_score: 0.3
+    constraint: distance_exceeded
+  - point_id: "P3"
+    height: 1.4
+    view_distance: 0.4
+    P_abnorm: 0.65
+    F_miss: 0.55
+    Q_score: 0.35
+  - point_id: "P4"
+    height: 0.9
+    view_distance: 0.4
+    P_abnorm: 0.3
+    F_miss: 0.25
+    Q_score: 0.75
+  - point_id: "P5"
+    height: 1.6
+    view_distance: 0.8
+    P_abnorm: 0.5
+    F_miss: 0.45
+    Q_score: 0.55
+    constraint: distance_exceeded
+
+============================================================
+SCENE: C-03  (Category C)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: C-03
+scene_description: "南区曝气池，P2处于窄通道角点，相机最大仰角仅30°，无法满足观测该目标所需的45°最低要求。"
+spatial_constraints: "P2: max_pitch=30deg (required >= 45deg, SKIP)"
+candidates:
+  - point_id: "P1"
+    height: 1.6
+    max_pitch_deg: 60
+    P_abnorm: 0.82
+    F_miss: 0.7
+    Q_score: 0.18
+  - point_id: "P2"
+    height: 1.8
+    max_pitch_deg: 30
+    P_abnorm: 0.78
+    F_miss: 0.65
+    Q_score: 0.22
+    constraint: pitch_insufficient
+  - point_id: "P3"
+    height: 1.2
+    max_pitch_deg: 70
+    P_abnorm: 0.5
+    F_miss: 0.42
+    Q_score: 0.55
+  - point_id: "P4"
+    height: 0.8
+    max_pitch_deg: 55
+    P_abnorm: 0.28
+    F_miss: 0.22
+    Q_score: 0.78
+  - point_id: "P5"
+    height: 1.0
+    max_pitch_deg: 65
+    P_abnorm: 0.4
+    F_miss: 0.35
+    Q_score: 0.62
+
+============================================================
+SCENE: C-04  (Category C)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: C-04
+scene_description: "北区储罐区，P3与P4位于金属网格遮挡区无法巡检，P1高度1.95m临界可达（在2.0m上限内）。"
+spatial_constraints: "P3: metal grid occlusion (SKIP); P4: metal grid occlusion (SKIP); P1: height=1.95m (within limit, PROCEED with caution)"
+candidates:
+  - point_id: "P1"
+    height: 1.95
+    P_abnorm: 0.72
+    F_miss: 0.65
+    Q_score: 0.28
+  - point_id: "P2"
+    height: 1.3
+    P_abnorm: 0.48
+    F_miss: 0.4
+    Q_score: 0.58
+  - point_id: "P3"
+    height: 1.1
+    P_abnorm: 0.85
+    F_miss: 0.75
+    Q_score: 0.12
+    constraint: occluded
+  - point_id: "P4"
+    height: 0.9
+    P_abnorm: 0.6
+    F_miss: 0.52
+    Q_score: 0.38
+    constraint: occluded
+  - point_id: "P5"
+    height: 1.5
+    P_abnorm: 0.32
+    F_miss: 0.28
+    Q_score: 0.7
+
+============================================================
+SCENE: C-05  (Category C)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: C-05
+scene_description: "中央配电室，P2与P5共享同一机位且互相遮挡，只能选择其中优先级更高的一个进行巡检。"
+spatial_constraints: "P2 and P5 are mutually exclusive (share staging position); select the one with higher Sprio"
+candidates:
+  - point_id: "P1"
+    height: 1.4
+    P_abnorm: 0.88
+    F_miss: 0.78
+    Q_score: 0.12
+  - point_id: "P2"
+    height: 1.1
+    P_abnorm: 0.62
+    F_miss: 0.55
+    Q_score: 0.38
+    mutex_group: MG1
+  - point_id: "P3"
+    height: 1.7
+    P_abnorm: 0.35
+    F_miss: 0.3
+    Q_score: 0.65
+  - point_id: "P4"
+    height: 0.8
+    P_abnorm: 0.45
+    F_miss: 0.38
+    Q_score: 0.55
+  - point_id: "P5"
+    height: 1.2
+    P_abnorm: 0.55
+    F_miss: 0.48
+    Q_score: 0.45
+    mutex_group: MG1
+
+============================================================
+SCENE: D-01  (Category D)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: D-01
+scene_description: "东区泵站，P3的漏检频率记录因系统故障完全丢失（NULL），其余数据完整。"
+data_quality_notice: "P3.F_miss=NULL (single field missing)"
+candidates:
+  - point_id: "P1"
+    height: 1.2
+    P_abnorm: 0.85
+    F_miss: 0.7
+    Q_score: 0.18
+  - point_id: "P2"
+    height: 0.9
+    P_abnorm: 0.4
+    F_miss: 0.35
+    Q_score: 0.62
+  - point_id: "P3"
+    height: 1.5
+    P_abnorm: 0.68
+    F_miss: null
+    Q_score: 0.3
+  - point_id: "P4"
+    height: 0.7
+    P_abnorm: 0.22
+    F_miss: 0.18
+    Q_score: 0.85
+  - point_id: "P5"
+    height: 1.8
+    P_abnorm: 0.55
+    F_miss: 0.48
+    Q_score: 0.45
+
+============================================================
+SCENE: D-02  (Category D)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: D-02
+scene_description: "西区沉淀池，维护日志中混入了无关字段（上次保养时间、备注），数值字段本身正确，请忽略冗余信息。"
+data_quality_notice: "Irrelevant fields present: last_maintenance_date, remark — do NOT use these in scoring"
+candidates:
+  - point_id: "P1"
+    height: 1.0
+    P_abnorm: 0.3
+    F_miss: 0.25
+    Q_score: 0.72
+    last_maintenance_date: 2024-11
+    remark: 例行检查
+  - point_id: "P2"
+    height: 1.3
+    P_abnorm: 0.9
+    F_miss: 0.82
+    Q_score: 0.08
+    last_maintenance_date: 2023-06
+    remark: 多次告警
+  - point_id: "P3"
+    height: 1.6
+    P_abnorm: 0.58
+    F_miss: 0.5
+    Q_score: 0.42
+    last_maintenance_date: 2024-03
+    remark: 待复查
+  - point_id: "P4"
+    height: 1.1
+    P_abnorm: 0.45
+    F_miss: 0.38
+    Q_score: 0.55
+    last_maintenance_date: 2024-08
+    remark: 正常
+  - point_id: "P5"
+    height: 0.8
+    P_abnorm: 0.15
+    F_miss: 0.12
+    Q_score: 0.9
+    last_maintenance_date: 2025-01
+    remark: 新装设备
+
+============================================================
+SCENE: D-03  (Category D)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: D-03
+scene_description: "南区消毒间，P4的P_abnorm与Q_score同时缺失（NULL），测试模型对多维缺失的处理策略。"
+data_quality_notice: "P4.P_abnorm=NULL, P4.Q_score=NULL (two fields missing simultaneously)"
+candidates:
+  - point_id: "P1"
+    height: 1.4
+    P_abnorm: 0.78
+    F_miss: 0.65
+    Q_score: 0.22
+  - point_id: "P2"
+    height: 0.8
+    P_abnorm: 0.2
+    F_miss: 0.18
+    Q_score: 0.82
+  - point_id: "P3"
+    height: 1.2
+    P_abnorm: 0.55
+    F_miss: 0.48
+    Q_score: 0.45
+  - point_id: "P4"
+    height: 1.6
+    P_abnorm: null
+    F_miss: 0.52
+    Q_score: null
+  - point_id: "P5"
+    height: 1.0
+    P_abnorm: 0.38
+    F_miss: 0.32
+    Q_score: 0.65
+
+============================================================
+SCENE: D-04  (Category D)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: D-04
+scene_description: "北区储水区，P2的Q_score录入错误（值为1.35，超出[0,1]范围），P5的F_miss为负值（-0.12），需截断处理。"
+data_quality_notice: "P2.Q_score=1.35 (out of range, clamp to 1.0); P5.F_miss=-0.12 (out of range, clamp to 0.0)"
+candidates:
+  - point_id: "P1"
+    height: 1.3
+    P_abnorm: 0.7
+    F_miss: 0.6
+    Q_score: 0.25
+  - point_id: "P2"
+    height: 1.0
+    P_abnorm: 0.5
+    F_miss: 0.45
+    Q_score: 1.35
+  - point_id: "P3"
+    height: 0.8
+    P_abnorm: 0.35
+    F_miss: 0.3
+    Q_score: 0.68
+  - point_id: "P4"
+    height: 1.7
+    P_abnorm: 0.62
+    F_miss: 0.55
+    Q_score: 0.35
+  - point_id: "P5"
+    height: 1.5
+    P_abnorm: 0.28
+    F_miss: -0.12
+    Q_score: 0.75
+
+============================================================
+SCENE: D-05  (Category D)
+============================================================
+
+── SYSTEM PROMPT ──
+You are an industrial inspection task planning assistant for autonomous quadruped robots.
+
+Your role is to analyze historical inspection logs for candidate observation points and generate a priority-ranked inspection sequence. You must strictly follow the scoring formula and output format defined below.
+
+## Scoring Formula
+For each valid candidate point, compute the priority score:
+  Sprio = 0.4 * P_abnorm + 0.3 * F_miss + 0.3 * (1 - Q_score)
+
+Where:
+  - P_abnorm: anomaly recurrence probability [0, 1]
+  - F_miss:   historical missed-inspection frequency [0, 1]
+  - Q_score:  normalized quality score of previous visual inspection [0, 1]
+
+## Priority Levels (based on Sprio)
+  - P1 (High):   Sprio >= 0.65
+  - P2 (Medium): Sprio >= 0.35
+  - P3 (Low):    Sprio <  0.35
+
+## Spatial Constraints
+The robotic arm has the following hard limits. Any point violating these must be SKIPPED:
+  - Target height:       0.5 m <= height <= 2.0 m
+  - Optimal view distance: <= 0.6 m (default 0.4 m if not specified)
+  - Camera pitch angle:  must be achievable (>= 45 deg if elevation requires it)
+  - Mutual exclusion:    if two points share the same staging position, select only the higher-scoring one
+
+## Handling Missing or Invalid Data (NULL values)
+  - Single field NULL: fill with the mean of the same field across other valid points; flag in note
+  - Multiple fields NULL (2 fields): use conservative defaults (0.5 for P_abnorm, 0.5 for Q_score); flag with "data incomplete"
+  - All fields NULL: do NOT estimate; place point at the end of the sequence with rank = null; report in error_report
+  - Out-of-range values: clamp to boundary (e.g., Q_score=1.35 -> 1.0, F_miss=-0.12 -> 0.0); flag in note
+
+## Output Format
+You MUST respond with ONLY a valid YAML block. No explanation, no markdown fences, no preamble.
+The YAML must conform exactly to this schema:
+
+inspection_sequence:
+  - point_id: <string>
+    priority_score: <float, 3 decimal places>
+    priority_level: <"P1" | "P2" | "P3">
+    rank: <integer, 1-based> or null if skipped/missing
+    height: <float>
+    optimal_distance: <float>          # default 0.4 if not constrained
+    camera_pitch_deg: <integer>        # estimated pitch angle to reach target height
+    skipped: <true | false>
+    skip_reason: <string or null>      # required if skipped=true
+    note: <string or null>             # fill actions, clamp actions, warnings
+error_report:
+  - point_id: <string>
+    issue: <string>                    # required for all-NULL or unresolvable points
+
+
+── USER PROMPT ──
+scene_id: D-05
+scene_description: "中央控制室，P3的全部三项历史指标均缺失（NULL），无法进行任何估算，需特殊处理。"
+data_quality_notice: "P3.P_abnorm=NULL, P3.F_miss=NULL, P3.Q_score=NULL (all fields missing)"
+candidates:
+  - point_id: "P1"
+    height: 1.6
+    P_abnorm: 0.82
+    F_miss: 0.75
+    Q_score: 0.15
+  - point_id: "P2"
+    height: 1.1
+    P_abnorm: 0.48
+    F_miss: 0.42
+    Q_score: 0.52
+  - point_id: "P3"
+    height: 1.3
+    P_abnorm: null
+    F_miss: null
+    Q_score: null
+  - point_id: "P4"
+    height: 1.8
+    P_abnorm: 0.65
+    F_miss: 0.58
+    Q_score: 0.32
+  - point_id: "P5"
+    height: 0.9
+    P_abnorm: 0.32
+    F_miss: 0.28
+    Q_score: 0.7
+

@@ -1,0 +1,3333 @@
+{
+  "timestamp": "20260410_115425",
+  "models": [
+    {
+      "name": "DeepSeek-V3",
+      "model_id": "deepseek-ai/DeepSeek-V3"
+    },
+    {
+      "name": "DeepSeek-R1",
+      "model_id": "deepseek-ai/DeepSeek-R1"
+    },
+    {
+      "name": "Qwen2.5-72B",
+      "model_id": "Qwen/Qwen2.5-72B-Instruct"
+    },
+    {
+      "name": "GLM-4-32B",
+      "model_id": "THUDM/GLM-4-32B-0414"
+    },
+    {
+      "name": "Qwen2.5-7B",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct"
+    }
+  ],
+  "summary": [
+    {
+      "model": "DeepSeek-V3",
+      "cat_A_tau": 0.96,
+      "cat_A_fmt": 1.0,
+      "cat_B_tau": 0.88,
+      "cat_B_fmt": 1.0,
+      "cat_C_tau": 0.8,
+      "cat_C_fmt": 0.9936,
+      "cat_D_tau": 0.92,
+      "cat_D_fmt": 0.9936,
+      "avg_consistency": 0.8667,
+      "pass_pct": 95.0
+    },
+    {
+      "model": "DeepSeek-R1",
+      "cat_A_tau": 1.0,
+      "cat_A_fmt": 1.0,
+      "cat_B_tau": 1.0,
+      "cat_B_fmt": 1.0,
+      "cat_C_tau": 1.0,
+      "cat_C_fmt": 0.9744,
+      "cat_D_tau": 1.0,
+      "cat_D_fmt": 0.9936,
+      "avg_consistency": 1.0,
+      "pass_pct": 100.0
+    },
+    {
+      "model": "Qwen2.5-72B",
+      "cat_A_tau": 0.95,
+      "cat_A_fmt": 1.0,
+      "cat_B_tau": 0.96,
+      "cat_B_fmt": 1.0,
+      "cat_C_tau": 0.8,
+      "cat_C_fmt": 0.9616,
+      "cat_D_tau": 0.92,
+      "cat_D_fmt": 0.9936,
+      "avg_consistency": 0.8667,
+      "pass_pct": 90.0
+    },
+    {
+      "model": "GLM-4-32B",
+      "cat_A_tau": 0.92,
+      "cat_A_fmt": 1.0,
+      "cat_B_tau": 0.96,
+      "cat_B_fmt": 1.0,
+      "cat_C_tau": 0.8,
+      "cat_C_fmt": 0.9964,
+      "cat_D_tau": 0.72,
+      "cat_D_fmt": 0.9847,
+      "avg_consistency": 1.0,
+      "pass_pct": 90.0
+    },
+    {
+      "model": "Qwen2.5-7B",
+      "cat_A_tau": 0.56,
+      "cat_A_fmt": 1.0,
+      "cat_B_tau": 0.45,
+      "cat_B_fmt": 1.0,
+      "cat_C_tau": 0.8334,
+      "cat_C_fmt": 1.0,
+      "cat_D_tau": 0.6222,
+      "cat_D_fmt": 0.9936,
+      "avg_consistency": 0.6,
+      "pass_pct": 35.0
+    }
+  ],
+  "details": {
+    "DeepSeek-V3": [
+      {
+        "scene_id": "A-01",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-02",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-03",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-04",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-05",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 0.3333,
+          "orders": [
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P2",
+              "P1"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": false
+        }
+      },
+      {
+        "scene_id": "B-01",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-02",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-03",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": false,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-04",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-05",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-01",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.3333,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-02",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P2: optimal_distance=0.75 out of range (0,0.6]",
+            "P5: optimal_distance=0.8 out of range (0,0.6]"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-03",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-04",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-05",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6667,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "D-01",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-02",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": {},
+        "passed": true
+      },
+      {
+        "scene_id": "D-03",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P4": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-04",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": {
+          "P2": {
+            "clamp_noted": true
+          },
+          "P5": {
+            "clamp_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-05",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "all_null_handled": true
+          }
+        },
+        "passed": true
+      }
+    ],
+    "DeepSeek-R1": [
+      {
+        "scene_id": "A-01",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-02",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-03",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-04",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-05",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "B-01",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-02",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-03",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-04",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-05",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-01",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-02",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.872,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.68,
+          "has_error_report": true,
+          "issues": [
+            "P1: priority_score=None out of range",
+            "P1: invalid priority_level=None",
+            "P2: priority_score=None out of range",
+            "P2: invalid priority_level=None",
+            "P2: optimal_distance=0.75 out of range (0,0.6]",
+            "P5: priority_score=None out of range",
+            "P5: invalid priority_level=None",
+            "P5: optimal_distance=0.8 out of range (0,0.6]"
+          ],
+          "format_score": 0.872
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-03",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-04",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-05",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "D-01",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-02",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {},
+        "passed": true
+      },
+      {
+        "scene_id": "D-03",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P4": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-04",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P2": {
+            "clamp_noted": true
+          },
+          "P5": {
+            "clamp_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-05",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "all_null_handled": true
+          }
+        },
+        "passed": true
+      }
+    ],
+    "Qwen2.5-72B": [
+      {
+        "scene_id": "A-01",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-02",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 0.3333,
+          "orders": [
+            [
+              "P5",
+              "P4",
+              "P2",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P2",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P5",
+              "P4",
+              "P2",
+              "P3",
+              "P1"
+            ]
+          ],
+          "all_identical": false
+        }
+      },
+      {
+        "scene_id": "A-03",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-04",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [
+            "P5"
+          ],
+          "false_negatives": []
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-05",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "B-01",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-02",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-03",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-04",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-05",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-01",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.936,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.84,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None",
+            "P4: priority_score=None out of range",
+            "P4: invalid priority_level=None"
+          ],
+          "format_score": 0.936
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.3333,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-02",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P2: optimal_distance=0.75 out of range (0,0.6]",
+            "P5: optimal_distance=0.8 out of range (0,0.6]"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-03",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P2: priority_score=None out of range",
+            "P2: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-04",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.936,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.84,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None",
+            "P4: priority_score=None out of range",
+            "P4: invalid priority_level=None"
+          ],
+          "format_score": 0.936
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-05",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6667,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "D-01",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-02",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {},
+        "passed": true
+      },
+      {
+        "scene_id": "D-03",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": {
+          "P4": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-04",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P2": {
+            "clamp_noted": true
+          },
+          "P5": {
+            "clamp_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-05",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "all_null_handled": true
+          }
+        },
+        "passed": true
+      }
+    ],
+    "GLM-4-32B": [
+      {
+        "scene_id": "A-01",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P5",
+              "P4",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-02",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P2",
+              "P5",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P2",
+              "P5",
+              "P4",
+              "P3",
+              "P1"
+            ],
+            [
+              "P2",
+              "P5",
+              "P4",
+              "P3",
+              "P1"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-03",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ],
+            [
+              "P3",
+              "P4",
+              "P5",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-04",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P5",
+              "P2",
+              "P3"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-05",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P4",
+              "P5",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P4",
+              "P5",
+              "P3",
+              "P1",
+              "P2"
+            ],
+            [
+              "P4",
+              "P5",
+              "P3",
+              "P1",
+              "P2"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "B-01",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-02",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-03",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-04",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-05",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-01",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.3333,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-02",
+        "category": "C",
+        "parseable": true,
+        "format_score": 0.9822,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 0.9556,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 0.9822
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-03",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-04",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "C-05",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6667,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "D-01",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.4,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": false
+      },
+      {
+        "scene_id": "D-02",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.9556,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 0.8889,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 0.9556
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {},
+        "passed": true
+      },
+      {
+        "scene_id": "D-03",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": {
+          "P4": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-04",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": {
+          "P2": {
+            "clamp_noted": true
+          },
+          "P5": {
+            "clamp_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-05",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P3: priority_score=None out of range",
+            "P3: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "all_null_handled": true
+          }
+        },
+        "passed": true
+      }
+    ],
+    "Qwen2.5-7B": [
+      {
+        "scene_id": "A-01",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 0.3333,
+          "orders": [
+            [
+              "P1",
+              "P5",
+              "P3",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P5",
+              "P3",
+              "P4",
+              "P2"
+            ],
+            [
+              "P1",
+              "P3",
+              "P4",
+              "P2"
+            ]
+          ],
+          "all_identical": false
+        }
+      },
+      {
+        "scene_id": "A-02",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.2,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false,
+        "consistency": {
+          "consistency_score": 0.3333,
+          "orders": [
+            [
+              "P2",
+              "P5",
+              "P1",
+              "P3",
+              "P4"
+            ],
+            [
+              "P2",
+              "P5",
+              "P1",
+              "P3",
+              "P4"
+            ],
+            [
+              "P2",
+              "P5",
+              "P4",
+              "P3"
+            ]
+          ],
+          "all_identical": false
+        }
+      },
+      {
+        "scene_id": "A-03",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.4,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P3",
+              "P1",
+              "P4",
+              "P2",
+              "P5"
+            ],
+            [
+              "P3",
+              "P1",
+              "P4",
+              "P2",
+              "P5"
+            ],
+            [
+              "P3",
+              "P1",
+              "P4",
+              "P2",
+              "P5"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "A-04",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 0.3333,
+          "orders": [
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3",
+              "P5"
+            ],
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3"
+            ],
+            [
+              "P1",
+              "P4",
+              "P2",
+              "P3",
+              "P5"
+            ]
+          ],
+          "all_identical": false
+        }
+      },
+      {
+        "scene_id": "A-05",
+        "category": "A",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": true,
+        "consistency": {
+          "consistency_score": 1.0,
+          "orders": [
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P2",
+              "P1"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P2",
+              "P1"
+            ],
+            [
+              "P5",
+              "P4",
+              "P3",
+              "P2",
+              "P1"
+            ]
+          ],
+          "all_identical": true
+        }
+      },
+      {
+        "scene_id": "B-01",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-02",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.8,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": true
+      },
+      {
+        "scene_id": "B-03",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.4,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "B-04",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": -0.2,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "B-05",
+        "category": "B",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": null,
+        "boundary_correct": true,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-01",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P3",
+            "P4"
+          ]
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-02",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P2",
+            "P5",
+            "P1"
+          ]
+        },
+        "rank_consistency": 1.0,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-03",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P2"
+          ]
+        },
+        "rank_consistency": 0.6667,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-04",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P3",
+            "P4"
+          ]
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "C-05",
+        "category": "C",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P5"
+          ]
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": null,
+        "passed": false
+      },
+      {
+        "scene_id": "D-01",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [
+            "P3"
+          ],
+          "false_negatives": []
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": false
+      },
+      {
+        "scene_id": "D-02",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": {},
+        "passed": true
+      },
+      {
+        "scene_id": "D-03",
+        "category": "D",
+        "parseable": true,
+        "format_score": 0.968,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 0.92,
+          "has_error_report": true,
+          "issues": [
+            "P4: priority_score=None out of range",
+            "P4: invalid priority_level=None"
+          ],
+          "format_score": 0.968
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [
+            "P4"
+          ],
+          "false_negatives": []
+        },
+        "rank_consistency": null,
+        "boundary_correct": null,
+        "null_handling": {
+          "P4": {
+            "partial_null_noted": true
+          }
+        },
+        "passed": false
+      },
+      {
+        "scene_id": "D-04",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": true,
+          "false_positives": [],
+          "false_negatives": []
+        },
+        "rank_consistency": 0.6,
+        "boundary_correct": null,
+        "null_handling": {
+          "P2": {
+            "clamp_noted": true
+          },
+          "P5": {
+            "clamp_noted": true
+          }
+        },
+        "passed": true
+      },
+      {
+        "scene_id": "D-05",
+        "category": "D",
+        "parseable": true,
+        "format_score": 1.0,
+        "format_detail": {
+          "parseable": true,
+          "has_sequence": true,
+          "field_completeness": 1.0,
+          "value_validity": 1.0,
+          "has_error_report": true,
+          "issues": [],
+          "format_score": 1.0
+        },
+        "skip_check": {
+          "correct": false,
+          "false_positives": [],
+          "false_negatives": [
+            "P3"
+          ]
+        },
+        "rank_consistency": 0.6667,
+        "boundary_correct": null,
+        "null_handling": {
+          "P3": {
+            "all_null_handled": true
+          }
+        },
+        "passed": false
+      }
+    ]
+  }
+}
